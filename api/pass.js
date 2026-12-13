@@ -140,7 +140,7 @@ module.exports = async function handler(req, res) {
       const passObj = JSON.parse(resGet[0].result);
       passObj.revoked = !passObj.revoked;
       await redisPipeline([['HSET', PASS_HASH_KEY, code, JSON.stringify(passObj)]]);
-      return sendJson(res, 200, { ok: true, pass: { ...passObj, status: computeStatus(passObj, now) } });
+      return sendJson(res, 200, { ok: true, cloudEnabled: true, pass: { ...passObj, status: computeStatus(passObj, now) } });
     }
 
     if (action === 'verify') {
