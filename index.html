@@ -56,7 +56,7 @@
       <!-- Landing Quick Nav (only on /) -->
       <div id="landingNav" class="hidden flex flex-wrap items-center gap-2 text-xs">
         <a href="#pricingSection" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white font-bold">요금제</a>
-        <button onclick="openHostFromLanding(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold border border-slate-700">⚡ 5인 무료 체험</button>
+        <button onclick="openHostFromLanding(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold border border-slate-700">⚡ 무료 체험 (3명)</button>
         <button onclick="openHostFromLanding(false)" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black">🎟️ 호스트 시작</button>
         <button onclick="enterPlayRoute()" class="px-3 py-1.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 font-bold border border-indigo-500/40">📱 참가자 입장</button>
       </div>
@@ -69,11 +69,13 @@
         <button onclick="switchMode('podium')" id="tab-podium" class="mode-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition">🏆 최종 시상식</button>
       </nav>
 
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="authLoginBtn" onclick="openSocialLoginModal()" class="hidden px-3 py-1.5 rounded-lg bg-[#FEE500] hover:brightness-95 text-[#191919] text-xs font-black shadow">💬 카카오 · G 로그인</button>
+        <span id="authUserBadge" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-slate-100 border border-slate-700">👤 로그인됨</span>
         <span id="hostPassBadge" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">🎟️ 1회권</span>
         <button onclick="toggleSound()" id="soundBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold border border-slate-700">🔊 사운드 ON</button>
         <button id="resetScoresBtn" onclick="resetAllScores()" class="hidden px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-900/60 text-xs font-semibold border border-slate-700 text-slate-300">초기화</button>
-        <button id="adminLogoutBtn" onclick="logoutHostSession()" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-semibold border border-slate-700 text-slate-400">나가기</button>
+        <button id="adminLogoutBtn" onclick="logoutHostSession()" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-[11px] font-semibold border border-slate-700 text-slate-400">로그아웃</button>
       </div>
     </div>
   </header>
@@ -97,14 +99,14 @@
           빔프로젝터 대형 화면에 <strong>60fps 100m 달리기 시합</strong>, 커스텀 스탑워치, 주관식 퀴즈, 경품 추첨, 최종 시상식까지 한 번에 진행하세요.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <button onclick="openHostFromLanding(false)" class="glow-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-black text-base shadow-xl shadow-orange-500/25">🎟️ 1회권 코드로 방 열기</button>
-          <button onclick="openHostFromLanding(true)" class="glow-btn px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-emerald-400/50 text-emerald-300 font-black text-base">⚡ 5명 무료 체험하기</button>
+          <button onclick="openHostFromLanding(false)" class="glow-btn px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 font-black text-base shadow-xl shadow-orange-500/25">🎟️ 이용권으로 방 열기</button>
+          <button onclick="openHostFromLanding(true)" class="glow-btn px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-emerald-400/50 text-emerald-300 font-black text-base">⚡ 무료 체험 (2팀 · 3명)</button>
           <button onclick="enterPlayRoute()" class="glow-btn px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-sm">📱 참가자로 입장하기</button>
         </div>
         <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-2">
-          <span>✅ 별도 앱 설치·회원가입 없음</span>
-          <span>✅ 최대 100~300명 동시 접속</span>
-          <span>✅ 48시간 넉넉한 리허설 + 본행사</span>
+          <span>✅ 카카오 · 구글 1초 로그인</span>
+          <span>✅ 이용권별 정원·기간 자동 관리</span>
+          <span>✅ 최대 300명 · 장기 300일/연간 구독 지원</span>
           <span>✅ 결과 CSV 엑셀 다운로드</span>
         </div>
       </div>
@@ -146,66 +148,85 @@
       <!-- Pricing Section -->
       <div id="pricingSection" class="space-y-6">
         <div class="text-center space-y-2">
-          <div class="text-xs font-extrabold text-amber-400 uppercase tracking-widest">PRICING · NO SUBSCRIPTION NEEDED</div>
-          <h3 class="text-2xl sm:text-3xl font-black text-white">부담 없는 행사 1회권 요금제</h3>
-          <p class="text-xs sm:text-sm text-slate-400">첫 방 개설 시점부터 48시간 동안 리허설부터 본 행사까지 무제한으로 진행할 수 있습니다.</p>
+          <div class="text-xs font-extrabold text-amber-400 uppercase tracking-widest">PRICING · 1회권 &amp; 강사 연간 구독</div>
+          <h3 class="text-2xl sm:text-3xl font-black text-white">행사 규모에 딱 맞는 이용권 요금제</h3>
+          <p class="text-xs sm:text-sm text-slate-400">카카오 또는 구글 로그인 후 무료 체험부터 300인 대형 행사권·강사 연간 무제한 구독까지 바로 이용하세요.</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <!-- Free Trial -->
-          <div class="glass rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="glass rounded-3xl p-5 flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="text-xs font-extrabold text-emerald-400">FREE TRIAL</div>
-              <h4 class="text-xl font-black">무료 체험판</h4>
+              <h4 class="text-lg font-black">무료 체험판</h4>
               <div class="text-3xl font-black font-mono">0원</div>
               <ul class="text-xs text-slate-300 space-y-2 pt-2">
-                <li>✓ 실제 스마트폰 최대 <strong>5명</strong> 동시 접속</li>
-                <li>✓ 가상 50~100명 시뮬레이션 무제한 테스트</li>
-                <li>✓ 6종 미니게임 · 경품 추첨 · 시상식 전체 체험</li>
-                <li>✓ 행사 전 리허설·화질 점검용</li>
+                <li>✓ 최대 <strong>3명</strong> 동시 접속 (초과 차단)</li>
+                <li>✓ 팀전 최대 <strong>2팀</strong> (사자·호랑이팀)</li>
+                <li>✓ 6종 미니게임 · 달리기 그래픽 체험</li>
+                <li>✓ 카카오/구글 로그인 후 즉시 테스트</li>
               </ul>
             </div>
-            <button onclick="openHostFromLanding(true)" class="glow-btn w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-black text-sm">지금 무료 체험하기</button>
+            <button onclick="openHostFromLanding(true)" class="glow-btn w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-black text-sm">무료 체험 (2팀 · 3명)</button>
           </div>
 
           <!-- Standard 1-Time Pass (Best) -->
-          <div class="glass rounded-3xl p-6 flex flex-col justify-between space-y-5 border-2 border-amber-400/80 shadow-2xl shadow-amber-500/10 relative">
-            <div class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">🔥 BEST 연말파티 추천</div>
+          <div class="glass rounded-3xl p-5 flex flex-col justify-between space-y-5 border-2 border-amber-400/80 shadow-2xl shadow-amber-500/10 relative">
+            <div class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black">🔥 BEST 연말파티</div>
             <div class="space-y-3">
               <div class="text-xs font-extrabold text-amber-400">STANDARD 1회권</div>
-              <h4 class="text-xl font-black">스탠다드 행사권 (100인)</h4>
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-3xl font-black font-mono text-amber-300">39,000원</span>
-                <span class="text-xs text-slate-400">/ 1회 (48시간)</span>
+              <h4 class="text-lg font-black">스탠다드 행사권</h4>
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-black font-mono text-amber-300">49,000원</span>
+                <span class="text-[11px] text-slate-400">/ 1회</span>
               </div>
               <ul class="text-xs text-slate-200 space-y-2 pt-2">
-                <li>✓ 최대 <strong>100명</strong> 동시 접속 (클라우드 LIVE)</li>
-                <li>✓ 최초 개시 후 <strong>48시간</strong> 라운드 무제한</li>
-                <li>✓ 6종 미니게임 + 커스텀 주관식 퀴즈</li>
-                <li>✓ 접속자 연동 경품 추첨 + 최종 시상식</li>
-                <li>✓ 전체 순위표 CSV(엑셀) 다운로드</li>
+                <li>✓ 최대 <strong>100명</strong> 동시 접속 (100명 제한)</li>
+                <li>✓ 팀전 최대 <strong>6팀</strong> + 개인전 무제한</li>
+                <li>✓ 최초 개시 후 <strong>48시간</strong> 무제한 라운드</li>
+                <li>✓ 6종 게임 + 경품 추첨 + CSV 다운로드</li>
               </ul>
             </div>
-            <button onclick="openBuyModal('스탠다드 1회권 (100명 / 39,000원)')" class="glow-btn w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg">🎟️ 1회권 구매 문의</button>
+            <button onclick="openBuyModal('스탠다드 1회권 (최대 100명 / 49,000원)')" class="glow-btn w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg">🎟️ 49,000원 구매 문의</button>
           </div>
 
-          <!-- Enterprise / MC Pass -->
-          <div class="glass rounded-3xl p-6 flex flex-col justify-between space-y-5 border border-indigo-500/40">
+          <!-- Enterprise Large Event Pass -->
+          <div class="glass rounded-3xl p-5 flex flex-col justify-between space-y-5 border border-indigo-500/40">
             <div class="space-y-3">
-              <div class="text-xs font-extrabold text-indigo-300">ENTERPRISE · MC PACKAGE</div>
-              <h4 class="text-xl font-black">기업·대형 행사권 (300인)</h4>
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-3xl font-black font-mono text-indigo-300">89,000원</span>
-                <span class="text-xs text-slate-400">/ 1회 (48시간)</span>
+              <div class="text-xs font-extrabold text-indigo-300">ENTERPRISE 1회권</div>
+              <h4 class="text-lg font-black">기업·대형 행사권</h4>
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-black font-mono text-indigo-300">150,000원</span>
+                <span class="text-[11px] text-slate-400">/ 1회</span>
               </div>
               <ul class="text-xs text-slate-300 space-y-2 pt-2">
                 <li>✓ 최대 <strong>300명</strong> 동시 접속 지원</li>
-                <li>✓ <strong>행사명 커스텀 브랜딩</strong> (호스트+참가자 폰)</li>
-                <li>✓ 48시간 무제한 + 우선 기술 지원</li>
-                <li>✓ 💼 <strong>레크 강사 5회권 패키지: 149,000원</strong></li>
+                <li>✓ <strong>행사명 커스텀 브랜딩</strong> (호스트+폰)</li>
+                <li>✓ 장기 행사 대응 (최대 <strong>300일</strong> 옵션 발급)</li>
+                <li>✓ 6팀 풀지원 + 우선 기술 지원</li>
               </ul>
             </div>
-            <button onclick="openBuyModal('기업·대형 1회권 (300명 / 89,000원) 또는 강사 5회권')" class="glow-btn w-full py-3 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/50 text-indigo-200 font-black text-sm">💼 기업·강사 패키지 문의</button>
+            <button onclick="openBuyModal('기업·대형 1회권 (최대 300명 / 150,000원)')" class="glow-btn w-full py-3 rounded-xl bg-indigo-500/25 hover:bg-indigo-500/35 border border-indigo-400/50 text-indigo-200 font-black text-sm">🏢 150,000원 구매 문의</button>
+          </div>
+
+          <!-- MC Annual Subscription -->
+          <div class="glass rounded-3xl p-5 flex flex-col justify-between space-y-5 border-2 border-emerald-400/70 relative">
+            <div class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[11px] font-black">🎤 강사 무제한</div>
+            <div class="space-y-3">
+              <div class="text-xs font-extrabold text-emerald-300">PRO ANNUAL 구독</div>
+              <h4 class="text-lg font-black">레크 강사 연간 구독</h4>
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-black font-mono text-emerald-300">500,000원</span>
+                <span class="text-[11px] text-slate-400">/ 1년</span>
+              </div>
+              <ul class="text-xs text-slate-200 space-y-2 pt-2">
+                <li>✓ <strong>365일(1년) 횟수 무제한</strong> 계속 사용</li>
+                <li>✓ 최대 <strong>300명</strong> 대형 행사까지 전부 지원</li>
+                <li>✓ 행사마다 자유로운 행사명·퀴즈 커스텀</li>
+                <li>✓ 향후 추가되는 신규 미니게임 무료 이용</li>
+              </ul>
+            </div>
+            <button onclick="openBuyModal('레크리에이션 강사 연간 구독권 (365일 무제한 / 연 500,000원)')" class="glow-btn w-full py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950 font-black text-sm shadow-lg">🎤 연 50만원 구독 문의</button>
           </div>
         </div>
       </div>
@@ -234,21 +255,30 @@
 
         <!-- Issue New Pass Form -->
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-3">
-          <h3 class="text-sm font-black text-white">+ 새 1회권 코드 즉시 발급</h3>
+          <h3 class="text-sm font-black text-white">+ 새 이용권 / 연간 구독 코드 즉시 발급</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
             <select id="saPlanPreset" onchange="applySaPreset()" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-amber-300">
-              <option value="standard">스탠다드 (100명 / 48시간)</option>
-              <option value="enterprise">기업·대형 (300명 / 48시간)</option>
-              <option value="short">단기 테스트 (100명 / 24시간)</option>
+              <option value="standard">스탠다드 1회권 (100명 / 2일 · 49,000원)</option>
+              <option value="enterprise">기업·대형 1회권 (300명 / 2일 · 150,000원)</option>
+              <option value="enterprise300d">기업 장기 행사권 (300명 / 300일)</option>
+              <option value="annual">강사 연간 구독권 (300명 / 365일 · 500,000원)</option>
             </select>
-            <input id="saMaxPlayers" type="number" min="5" max="500" value="100" placeholder="최대 인원" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono font-bold text-white" />
-            <input id="saDurationHours" type="number" min="1" max="720" value="48" placeholder="유효 시간(h)" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-mono font-bold text-white" />
+            <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl px-2.5">
+              <span class="text-slate-400 mr-1.5 shrink-0">인원</span>
+              <input id="saMaxPlayers" type="number" min="3" max="500" value="100" class="w-full py-2 bg-transparent font-mono font-bold text-white focus:outline-none" />
+              <span class="text-slate-400 shrink-0">명</span>
+            </div>
+            <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl px-2.5">
+              <span class="text-slate-400 mr-1.5 shrink-0">기간</span>
+              <input id="saDurationDays" type="number" min="1" max="365" value="2" class="w-full py-2 bg-transparent font-mono font-bold text-white focus:outline-none" />
+              <span class="text-slate-400 shrink-0">일</span>
+            </div>
             <input id="saEventTitle" placeholder="행사명 (예: 2026 OO송년회)" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-white" />
             <input id="saBuyerNote" placeholder="구매자 메모 (예: 김철수 강사)" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" />
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400">※ 이용권 유효시간은 호스트가 코드를 처음 입력해 개시한 시점부터 카운트됩니다.</span>
-            <button onclick="issueNewPass()" class="glow-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg">✨ 1회권 코드 발급하기</button>
+            <span class="text-[11px] text-slate-400">※ 기간은 최대 365일(300일 기업권·1년 강사 구독권 지원)까지 설정 가능하며, 최초 개시 시점부터 카운트됩니다.</span>
+            <button onclick="issueNewPass()" class="glow-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg">✨ 이용권 코드 발급하기</button>
           </div>
         </div>
 
@@ -290,12 +320,14 @@
               <button onclick="setPlayStyle('team')" id="styleBtn-team" class="px-2.5 py-1 rounded-lg font-bold text-slate-300 hover:text-white transition">👥 팀전</button>
             </div>
 
-            <!-- Sim Crowd Size Picker (only visible in Solo Sim) -->
-            <div id="simCrowdPicker" class="flex items-center gap-1 bg-slate-900/90 px-2 py-1 rounded-xl border border-slate-800 text-[11px]">
+            <!-- Sim Crowd Size Picker (only visible in Solo Sim; strictly capped by active pass maxPlayers!) -->
+            <div id="simCrowdPicker" class="flex flex-wrap items-center gap-1 bg-slate-900/90 px-2 py-1 rounded-xl border border-slate-800 text-[11px]">
               <span class="text-slate-400 mr-1">인원:</span>
-              <button onclick="setSimSoloCount(12)" id="simCnt-12" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-700 text-white">12명</button>
-              <button onclick="setSimSoloCount(60)" id="simCnt-60" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-amber-500 text-slate-950">60명</button>
-              <button onclick="setSimSoloCount(100)" id="simCnt-100" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300">100명</button>
+              <button onclick="setSimSoloCount(3)" id="simCnt-3" data-simcnt="3" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-amber-500 text-slate-950">3명</button>
+              <button onclick="setSimSoloCount(12)" id="simCnt-12" data-simcnt="12" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300">12명</button>
+              <button onclick="setSimSoloCount(60)" id="simCnt-60" data-simcnt="60" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300">60명</button>
+              <button onclick="setSimSoloCount(100)" id="simCnt-100" data-simcnt="100" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300">100명</button>
+              <button onclick="setSimSoloCount(300)" id="simCnt-300" data-simcnt="300" class="sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300">300명</button>
             </div>
 
             <!-- Host Room Code Box -->
@@ -442,7 +474,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-slate-200">👥 실시간 접속 참가자 (<span id="connectedCount" class="text-emerald-400 font-mono">0</span> / <span id="hostMaxCapLabel" class="font-mono">100</span>명) <span id="connectedBreakdown" class="text-[11px] text-slate-400 font-normal"></span></h3>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button onclick="fillHostVirtualPlayers(50)" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-xs font-bold">🤖 가상 50명 채우기</button>
+              <button id="fillVirtualBtn" onclick="fillHostVirtualPlayers()" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/30 text-xs font-bold">🤖 가상 인원 채우기</button>
               <button onclick="removeHostVirtualPlayers()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-amber-900/50 text-slate-300 hover:text-amber-300 border border-slate-700 text-xs font-semibold">🧹 가상 명단 제거</button>
               <button onclick="sendConnectedToRaffle()" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-bold">🎁 이 명단으로 경품 추첨</button>
               <button onclick="clearConnectedPlayers()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-900/50 text-slate-400 hover:text-rose-300 border border-slate-700 text-xs font-semibold">전체 비우기</button>
@@ -674,24 +706,70 @@
   </main>
 
   <!-- ==================== MODALS ==================== -->
+  <!-- Social Login Required Modal (Kakao + Google OAuth 2.0) -->
+  <div id="socialLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 max-w-sm w-full text-center space-y-4 border-amber-500/30">
+      <div class="text-4xl">🎪</div>
+      <div>
+        <h3 class="text-xl font-black text-white">로그인이 필요합니다</h3>
+        <p class="text-xs text-slate-400 mt-1">파티 아케이드 PRO 무료 체험 및 이용권 사용을 위해<br/>카카오톡 또는 구글 계정으로 간편 로그인해 주세요.</p>
+      </div>
+
+      <div id="socialAuthErrorBanner" class="hidden p-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-300 font-bold"></div>
+
+      <div class="space-y-2.5">
+        <!-- Official Kakao Yellow Login Button -->
+        <button onclick="startOAuthLogin('kakao')" class="glow-btn w-full py-3.5 px-4 rounded-xl bg-[#FEE500] hover:brightness-95 text-[#191919] font-black text-sm flex items-center justify-center gap-2.5 shadow-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#191919"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.83 1.84 5.31 4.61 6.72l-1.17 4.3c-.1.36.3.65.62.45l5.12-3.39c.27.02.54.04.82.04 5.52 0 10-3.58 10-8.12C22 6.58 17.52 3 12 3z"/></svg>
+          <span>카카오로 1초 시작하기</span>
+        </button>
+
+        <!-- Official Google Login Button -->
+        <button onclick="startOAuthLogin('google')" class="glow-btn w-full py-3.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-black text-sm flex items-center justify-center gap-2.5 shadow-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          <span>Google로 계속하기</span>
+        </button>
+      </div>
+
+      <!-- Shown automatically when OAuth env vars are not yet added to Vercel -->
+      <div id="oauthSetupHintBox" class="hidden text-left p-3.5 rounded-2xl bg-slate-900/95 border border-amber-500/40 space-y-2 text-[11px] text-slate-300">
+        <div class="font-extrabold text-amber-300">⚙️ 카카오/구글 OAuth API 키 연결 안내</div>
+        <p class="leading-relaxed">OAuth 엔드포인트(<code>/api/auth/kakao</code>, <code>/api/auth/google</code>)가 준비되어 있습니다. Vercel 환경변수에 키를 등록하면 실제 소셜 로그인이 즉시 활성화됩니다:</p>
+        <ul class="list-disc pl-4 space-y-1 text-slate-400">
+          <li>카카오: <code>KAKAO_REST_API_KEY</code> (Redirect URI: <code class="text-sky-300" id="kakaoRedirectUriText">.../api/auth/kakao</code>)</li>
+          <li>구글: <code>GOOGLE_CLIENT_ID</code>, <code>GOOGLE_CLIENT_SECRET</code> (Redirect URI: <code class="text-sky-300" id="googleRedirectUriText">.../api/auth/google</code>)</li>
+        </ul>
+        <div class="pt-1 border-t border-slate-800 space-y-1.5">
+          <div class="text-[10px] text-slate-400 font-bold">키 등록 전 기능 테스트용 임시 로그인:</div>
+          <div class="flex gap-1.5">
+            <input id="demoAuthNameInput" maxlength="12" placeholder="테스트 닉네임 (예: 김병현)" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+            <button type="button" onclick="demoTestSocialLogin('kakao')" class="px-2.5 py-1.5 rounded-lg bg-[#FEE500] text-[#191919] font-black text-[11px] shrink-0">카카오 테스트</button>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeSocialLoginModal()" class="text-xs text-slate-500 hover:text-slate-300">← 닫기</button>
+    </div>
+  </div>
+
   <!-- Host 1-Time Pass Gate Modal -->
   <div id="hostPassGateModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="glass rounded-3xl p-6 max-w-sm w-full text-center space-y-4 border-amber-500/30">
       <div class="text-4xl">🎟️</div>
       <div>
-        <h3 class="text-xl font-black">호스트 1회권 인증</h3>
-        <p class="text-xs text-slate-400 mt-1">발급받으신 1회권 이용권 코드를 입력하거나<br/>5명 무료 체험으로 바로 시작해 보세요.</p>
+        <h3 class="text-xl font-black">호스트 이용권 인증</h3>
+        <p class="text-xs text-slate-400 mt-1">발급받으신 1회권 · 연간 구독 코드를 입력하거나<br/>무료 체험(최대 2팀 · 3명)으로 테스트해 보세요.</p>
       </div>
       <form onsubmit="submitHostPassCode(event)" class="space-y-3">
         <input id="hostPassCodeInput" placeholder="PA-XXXX-XXXX" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-center font-mono text-xl font-black tracking-widest uppercase text-amber-300 focus:outline-none focus:border-amber-400" />
         <div id="hostPassError" class="hidden text-xs font-bold text-rose-400"></div>
-        <button type="submit" class="glow-btn w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg">🎟️ 1회권으로 호스트 시작</button>
+        <button type="submit" class="glow-btn w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg">🎟️ 이용권으로 호스트 시작</button>
       </form>
       <div class="relative py-1">
         <div class="border-t border-slate-800"></div>
         <span class="bg-slate-900 px-2 text-[11px] text-slate-500 relative -top-2.5">또는</span>
       </div>
-      <button onclick="startFreeTrialHost()" class="glow-btn w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-emerald-300 font-bold text-xs">⚡ 무료 체험 시작 (실제 폰 5명 + 50명 가상 시뮬레이션)</button>
+      <button onclick="startFreeTrialHost()" class="glow-btn w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-emerald-500/40 text-emerald-300 font-bold text-xs">⚡ 무료 체험 시작 (최대 2팀 · 3명 제한)</button>
       <div class="flex items-center justify-between pt-1 text-[11px] text-slate-500">
         <button onclick="closeHostPassGate()" class="hover:text-slate-300">← 닫기</button>
         <button onclick="closeHostPassGate(); enterSuperadminRoute();" class="hover:text-amber-300">🔐 운영자 코드 발급</button>
@@ -993,7 +1071,7 @@
     let state = {
       mode: 'sim',           // sim | host | player | raffle | podium
       playStyle: 'solo',     // solo (default!) | team
-      simSoloCount: 60,      // 12 | 60 | 100
+      simSoloCount: 3,       // capped strictly by state.maxPlayers!
       selectedGameId: 'tap',
       isPlaying: false,
       scoreView: 'round',    // round | total
@@ -1004,12 +1082,15 @@
       stopwatchHideSec: 3,    // customizable time when stopwatch numbers disappear (0~59s)
       roundId: 1,
       teams: TEAMS_TEMPLATE.map(t => ({ ...t, roundScore: 0, totalScore: 0 })),
-      simPlayers: generateSimSoloPlayers(60),
+      simPlayers: generateSimSoloPlayers(3),
       roomCode: String(Math.floor(1000 + Math.random() * 9000)),
-      players: generateHostVirtualPlayers(50), // Preloaded 50 virtual participants visible immediately on Host screen!
+      players: generateHostVirtualPlayers(3),
       eventTitle: '파티 아케이드 PRO',
-      maxPlayers: 100,
+      maxPlayers: 3,          // Safe trial default: 3 players max!
+      maxTeams: 2,            // Safe trial default: 2 teams max!
       activePass: null,
+      authUser: null,
+      authProviders: { kakaoEnabled: false, googleEnabled: false, redirectUris: {} },
       cloudEnabled: false
     };
 
@@ -1040,9 +1121,14 @@
     /* =========================================================================
        4. UNIFIED COMPETITORS HELPER (SOLO vs TEAM, SIM vs HOST)
     ========================================================================= */
+    function getAllowedTeams() {
+      const cap = Math.max(2, Math.min(TEAMS_TEMPLATE.length, Number(state.maxTeams || 2)));
+      return state.teams.slice(0, cap);
+    }
+
     function getActiveCompetitors() {
       if (state.playStyle === 'team') {
-        return state.teams;
+        return getAllowedTeams();
       }
       // Solo mode
       const map = state.mode === 'sim' ? state.simPlayers : state.players;
@@ -1068,16 +1154,30 @@
       playTone(580, 0.05);
     }
 
+    function updateSimCrowdButtons() {
+      [3, 12, 60, 100, 300].forEach(c => {
+        const b = document.getElementById('simCnt-' + c);
+        if (!b) return;
+        const locked = c > state.maxPlayers;
+        const active = c === state.simSoloCount;
+        b.textContent = locked ? `🔒${c}명` : `${c}명`;
+        b.className = locked
+          ? 'sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-900 text-slate-600 border border-slate-800 cursor-not-allowed'
+          : (active
+            ? 'sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-amber-500 text-slate-950'
+            : 'sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300 hover:text-white');
+      });
+    }
+
     function setSimSoloCount(n) {
       if (state.isPlaying) return;
+      if (n > state.maxPlayers) {
+        alert(`⛔ 현재 이용권(최대 ${state.maxPlayers}명)에서는 ${state.maxPlayers}명을 초과해 선택할 수 없습니다.\n이용권을 업그레이드해 주세요!`);
+        return;
+      }
       state.simSoloCount = n;
       state.simPlayers = generateSimSoloPlayers(n);
-      [12, 60, 100].forEach(c => {
-        const b = document.getElementById('simCnt-' + c);
-        if (b) b.className = c === n
-          ? 'sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-amber-500 text-slate-950'
-          : 'sim-cnt-btn px-2 py-0.5 rounded-md font-bold bg-slate-800 text-slate-300';
-      });
+      updateSimCrowdButtons();
       runnerAnimState.clear();
       updateSimPhoneHeader();
       renderRaceBars();
@@ -2535,7 +2635,8 @@
       if (modeText) modeText.textContent = state.playStyle === 'solo' ? '개인전 (이름만 입력)' : '팀전 (6팀 대항)';
 
       const origin = location.origin && location.origin !== 'null' ? location.origin : location.href.split('?')[0].replace(/\/(host|play|superadmin|admin)\/?$/i, '');
-      const joinUrl = `${origin}/play?room=${state.roomCode}${state.playStyle === 'team' ? '&style=team' : ''}`;
+      const teamParams = state.playStyle === 'team' ? `&style=team&maxTeams=${state.maxTeams}` : '';
+      const joinUrl = `${origin}/play?room=${state.roomCode}${teamParams}`;
       const qrImg = document.getElementById('qrImage');
       if (qrImg) qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(joinUrl)}`;
     }
@@ -2681,21 +2782,29 @@
     function handleIncomingPlayerMsg(msg) {
       if (msg.type === 'JOIN') {
         const prev = state.players[msg.playerId];
-        const realCount = Object.values(state.players).filter(p => !p.isBot).length;
+        const allPlayers = Object.values(state.players);
+        const realCount = allPlayers.filter(p => !p.isBot).length;
         if (!prev && realCount >= state.maxPlayers) {
           broadcastToPlayers({
             type: 'JOIN_REJECTED',
             playerId: msg.playerId,
-            reason: `방 최대 인원(${state.maxPlayers}명)이 가득 찼습니다.`
+            reason: `⛔ 방 최대 인원(${state.maxPlayers}명) 초과로 입장이 차단되었습니다. (이용권 업그레이드 필요)`
           });
           return;
         }
+        // Keep total players <= maxPlayers by replacing a virtual bot if needed
+        if (!prev && allPlayers.length >= state.maxPlayers) {
+          const botToDrop = allPlayers.find(p => p.isBot);
+          if (botToDrop) delete state.players[botToDrop.id];
+        }
+        const allowedTeamIds = getAllowedTeams().map(t => t.id);
+        const safeTeamId = allowedTeamIds.includes(msg.teamId) ? msg.teamId : allowedTeamIds[0];
         state.players[msg.playerId] = {
           id: msg.playerId,
           name: msg.name || '참가자',
           emoji: msg.emoji || '🏃',
           color: msg.color || RUNNER_COLORS[Object.keys(state.players).length % RUNNER_COLORS.length],
-          teamId: msg.teamId || 'lion',
+          teamId: safeTeamId,
           roundScore: prev ? (prev.roundScore || 0) : 0,
           totalScore: prev ? (prev.totalScore || 0) : 0,
           roundDetail: prev ? (prev.roundDetail || '') : ''
@@ -2757,11 +2866,23 @@
       }).join('');
     }
 
-    function fillHostVirtualPlayers(count = 50) {
-      const virtuals = generateHostVirtualPlayers(count);
-      // Keep any real connected players and add/refresh 50 virtual players
+    function fillHostVirtualPlayers(requestedCount = null) {
+      const realPlayers = Object.values(state.players).filter(p => !p.isBot);
+      const remainingSlots = Math.max(0, state.maxPlayers - realPlayers.length);
+      const targetVirtuals = Math.min(requestedCount || Math.min(50, state.maxPlayers), remainingSlots);
+      if (targetVirtuals <= 0) {
+        alert(`⛔ 현재 이용권 최대 정원(${state.maxPlayers}명)에 도달해 더 추가할 수 없습니다.`);
+        return;
+      }
+      const virtuals = generateHostVirtualPlayers(targetVirtuals);
+      const allowedTeams = getAllowedTeams();
+      let idx = 0;
+      Object.values(virtuals).forEach(v => {
+        v.teamId = allowedTeams[idx % allowedTeams.length].id;
+        idx++;
+      });
       const next = {};
-      Object.values(state.players).forEach(p => { if (!p.isBot) next[p.id] = p; });
+      realPlayers.forEach(p => { next[p.id] = p; });
       Object.assign(next, virtuals);
       state.players = next;
       runnerAnimState.clear();
@@ -2819,7 +2940,12 @@
     function renderJoinTeamGrid() {
       const grid = document.getElementById('joinTeamGrid');
       if (!grid) return;
-      grid.innerHTML = TEAMS_TEMPLATE.map(t => `
+      const urlP = new URLSearchParams(window.location.search);
+      const teamCap = Math.max(2, Math.min(6, Number(urlP.get('maxTeams') || state.maxTeams || 6)));
+      const allowed = TEAMS_TEMPLATE.slice(0, teamCap);
+      if (!allowed.some(t => t.id === myPlayerTeam)) myPlayerTeam = allowed[0].id;
+      grid.className = teamCap <= 2 ? 'grid grid-cols-2 gap-2 mt-1.5' : 'grid grid-cols-3 gap-2 mt-1.5';
+      grid.innerHTML = allowed.map(t => `
         <button type="button" onclick="pickJoinTeam('${t.id}')" class="p-2 rounded-xl border text-center transition ${myPlayerTeam === t.id ? 'bg-amber-500/20 border-amber-400' : 'bg-slate-900 border-slate-800'}">
           <div class="text-2xl">${t.emoji}</div>
           <div class="text-[11px] font-bold mt-0.5">${t.name}</div>
@@ -3306,7 +3432,7 @@
       if (heading) heading.textContent = state.playStyle === 'solo' ? '🏆 최종 개인전 시상식' : '🏆 최종 팀전 시상식';
 
       const source = state.playStyle === 'team'
-        ? state.teams
+        ? getAllowedTeams()
         : (Object.keys(state.players).length > 0 ? Object.values(state.players) : Object.values(state.simPlayers));
 
       const sorted = [...source].sort((a, b) => (b.totalScore || 0) - (a.totalScore || 0));
@@ -3347,12 +3473,20 @@
     }
 
     /* =========================================================================
-       13. PRO COMMERCIAL ROUTING, 1-TIME PASS GATE, SUPERADMIN & CSV EXPORT
+       13. PRO COMMERCIAL ROUTING, KAKAO/GOOGLE LOGIN, STRICT PASS LIMITS & SUPERADMIN
     ========================================================================= */
     let isHostUnlocked = false;
+    let pendingHostAction = null; // null | 'trial' | 'gate'
     let superadminPinSession = sessionStorage.getItem('pa_pro_sa_pin') || '';
     let latestIssuedPass = null;
     const LOCAL_PASS_STORAGE_KEY = 'pa_pro_demo_passes_v1';
+
+    function formatValidityLabel(hours) {
+      const h = Number(hours || 48);
+      if (h >= 8760) return '365일 (1년 구독)';
+      if (h >= 72) return `${Math.round(h / 24)}일`;
+      return `${h}시간`;
+    }
 
     function applyCustomEventTitleUI(title) {
       const clean = String(title || '').trim() || '파티 아케이드 PRO';
@@ -3373,6 +3507,28 @@
       playTone(620, 0.05);
     }
 
+    function updateAuthHeaderUI() {
+      const loginBtn = document.getElementById('authLoginBtn');
+      const userBadge = document.getElementById('authUserBadge');
+      const onGuestPlay = state.mode === 'player' && !isHostUnlocked;
+      if (onGuestPlay) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (userBadge) userBadge.classList.add('hidden');
+        return;
+      }
+      if (state.authUser) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (userBadge) {
+          const icon = state.authUser.provider === 'kakao' ? '💬' : 'G';
+          userBadge.textContent = `${icon} ${state.authUser.name}님`;
+          userBadge.classList.remove('hidden');
+        }
+      } else {
+        if (userBadge) userBadge.classList.add('hidden');
+        if (loginBtn) loginBtn.classList.toggle('hidden', state.mode === 'superadmin');
+      }
+    }
+
     function applyHostChromeVisibility() {
       const showHostTools = isHostUnlocked && !['landing', 'superadmin'].includes(state.mode);
       const nav = document.getElementById('adminNav');
@@ -3382,9 +3538,10 @@
       const guestFooter = document.getElementById('guestAdminFooter');
       if (nav) nav.classList.toggle('hidden', !showHostTools);
       if (resetBtn) resetBtn.classList.toggle('hidden', !showHostTools);
-      if (logoutBtn) logoutBtn.classList.toggle('hidden', !showHostTools);
+      if (logoutBtn) logoutBtn.classList.toggle('hidden', !(showHostTools || state.authUser));
       if (passBadge) passBadge.classList.toggle('hidden', !showHostTools);
       if (guestFooter) guestFooter.classList.toggle('hidden', showHostTools);
+      updateAuthHeaderUI();
       updateHostPassBadgeUI();
     }
 
@@ -3392,25 +3549,117 @@
       const badge = document.getElementById('hostPassBadge');
       const capEl = document.getElementById('hostMaxCapLabel');
       const quotaEl = document.getElementById('hostPassQuotaText');
-      if (capEl) capEl.textContent = String(state.maxPlayers || 100);
+      const fillBtn = document.getElementById('fillVirtualBtn');
+      if (capEl) capEl.textContent = String(state.maxPlayers || 3);
+      if (fillBtn) fillBtn.textContent = `🤖 가상 ${Math.min(50, state.maxPlayers)}명 채우기`;
+      updateSimCrowdButtons();
       if (!state.activePass) return;
 
       if (state.activePass.isTrial) {
         if (badge) {
-          badge.textContent = '🧪 무료 체험 (실제 5명)';
+          badge.textContent = '🧪 무료 체험 (2팀 · 3명 제한)';
           badge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/40';
         }
-        if (quotaEl) quotaEl.textContent = '🧪 무료 체험 모드 · 실제 스마트폰 최대 5명 (+가상 50명 테스트 가능)';
+        if (quotaEl) quotaEl.textContent = '🧪 무료 체험 모드 · 최대 2팀 / 3명까지만 테스트 가능 (초과 자동 차단)';
       } else {
-        const hrsLeft = state.activePass.expiresAt
-          ? Math.max(0, Math.ceil((state.activePass.expiresAt - Date.now()) / (1000 * 60 * 60)))
-          : (state.activePass.durationHours || 48);
+        const msLeft = state.activePass.expiresAt ? Math.max(0, state.activePass.expiresAt - Date.now()) : (state.activePass.durationHours || 48) * 3600000;
+        const hrsLeft = Math.ceil(msLeft / 3600000);
+        const timeLeftStr = hrsLeft >= 72 ? `${Math.ceil(hrsLeft / 24)}일 남음` : `${hrsLeft}시간 남음`;
+        const planTag = state.activePass.plan === 'annual' ? '🎤 연간 구독' : '🎟️ 이용권';
         if (badge) {
-          badge.textContent = `🎟️ 1회권 (${state.maxPlayers}명 · ${hrsLeft}h)`;
+          badge.textContent = `${planTag} (${state.maxPlayers}명 · ${timeLeftStr})`;
           badge.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
         }
-        if (quotaEl) quotaEl.textContent = `🎟️ 이용권 ${state.activePass.code} 활성화 · 최대 ${state.maxPlayers}명 · 약 ${hrsLeft}시간 남음`;
+        if (quotaEl) quotaEl.textContent = `${planTag} ${state.activePass.code} 활성화 · 최대 ${state.maxPlayers}명 / ${state.maxTeams}팀 · ${timeLeftStr}`;
       }
+    }
+
+    async function fetchAuthSession() {
+      try {
+        const res = await fetch('/api/auth/me', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          state.authProviders = {
+            kakaoEnabled: Boolean(data.kakaoEnabled),
+            googleEnabled: Boolean(data.googleEnabled),
+            redirectUris: data.redirectUris || {}
+          };
+          if (data.user) {
+            state.authUser = data.user;
+            return state.authUser;
+          }
+        }
+      } catch (_) {}
+
+      const demoRaw = sessionStorage.getItem('pa_pro_demo_user');
+      if (demoRaw) {
+        try { state.authUser = JSON.parse(demoRaw); } catch (_) {}
+      }
+      return state.authUser;
+    }
+
+    function openSocialLoginModal(errMsg = '') {
+      const modal = document.getElementById('socialLoginModal');
+      const errEl = document.getElementById('socialAuthErrorBanner');
+      const hintBox = document.getElementById('oauthSetupHintBox');
+      if (errMsg && errEl) {
+        errEl.textContent = errMsg;
+        errEl.classList.remove('hidden');
+      } else if (errEl) {
+        errEl.classList.add('hidden');
+      }
+      const needsKeys = !state.authProviders.kakaoEnabled && !state.authProviders.googleEnabled;
+      if (hintBox) {
+        hintBox.classList.toggle('hidden', !needsKeys);
+        const kr = document.getElementById('kakaoRedirectUriText');
+        const gr = document.getElementById('googleRedirectUriText');
+        const origin = location.origin && location.origin !== 'null' ? location.origin : 'https://party-arcade-pro.vercel.app';
+        if (kr) kr.textContent = state.authProviders.redirectUris.kakao || `${origin}/api/auth/kakao`;
+        if (gr) gr.textContent = state.authProviders.redirectUris.google || `${origin}/api/auth/google`;
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSocialLoginModal() {
+      const modal = document.getElementById('socialLoginModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function startOAuthLogin(provider) {
+      const enabled = provider === 'kakao' ? state.authProviders.kakaoEnabled : state.authProviders.googleEnabled;
+      if (!enabled) {
+        const hintBox = document.getElementById('oauthSetupHintBox');
+        if (hintBox) hintBox.classList.remove('hidden');
+        const errEl = document.getElementById('socialAuthErrorBanner');
+        if (errEl) {
+          errEl.textContent = provider === 'kakao'
+            ? '카카오 로그인 API 키(KAKAO_REST_API_KEY)가 아직 Vercel에 등록되지 않았습니다. 아래 안내 또는 임시 테스트 로그인을 이용해 주세요.'
+            : '구글 로그인 API 키(GOOGLE_CLIENT_ID / SECRET)가 아직 Vercel에 등록되지 않았습니다. 아래 안내 또는 임시 테스트 로그인을 이용해 주세요.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+      const nextUrl = pendingHostAction === 'trial' ? '/host?trial=1' : '/host';
+      window.location.href = `/api/auth/${provider}?next=${encodeURIComponent(nextUrl)}`;
+    }
+
+    function demoTestSocialLogin(provider = 'kakao') {
+      const nm = (document.getElementById('demoAuthNameInput')?.value || '').trim() || '테스트호스트';
+      state.authUser = {
+        id: 'demo_' + Date.now(),
+        provider,
+        name: nm,
+        email: '',
+        isDemo: true
+      };
+      sessionStorage.setItem('pa_pro_demo_user', JSON.stringify(state.authUser));
+      closeSocialLoginModal();
+      updateAuthHeaderUI();
+      playTone(780, 0.1, 'triangle', 0.14);
+      const act = pendingHostAction;
+      pendingHostAction = null;
+      if (act === 'trial') startFreeTrialHost();
+      else openHostPassGate();
     }
 
     function exportResultsCsv() {
@@ -3451,6 +3700,11 @@
       switchMode('player');
     }
     function openHostFromLanding(autoTrial = false) {
+      if (!state.authUser) {
+        pendingHostAction = autoTrial ? 'trial' : 'gate';
+        openSocialLoginModal();
+        return;
+      }
       try { history.pushState({}, '', '/host'); } catch (_) {}
       if (autoTrial) {
         startFreeTrialHost();
@@ -3472,6 +3726,11 @@
 
     // Host Pass Gate Modal
     function openHostPassGate() {
+      if (!state.authUser) {
+        pendingHostAction = 'gate';
+        openSocialLoginModal();
+        return;
+      }
       const modal = document.getElementById('hostPassGateModal');
       const err = document.getElementById('hostPassError');
       const inp = document.getElementById('hostPassCodeInput');
@@ -3485,12 +3744,39 @@
       if (modal) modal.classList.add('hidden');
     }
 
+    function applyPlanLimitsToState(maxPlayers, maxTeams) {
+      state.maxPlayers = Math.max(3, Math.min(500, Number(maxPlayers || 3)));
+      state.maxTeams = Math.max(2, Math.min(6, Number(maxTeams || (state.maxPlayers <= 3 ? 2 : 6))));
+
+      // Strictly clamp simulation roster to <= maxPlayers!
+      const validSimCounts = [3, 12, 60, 100, 300].filter(c => c <= state.maxPlayers);
+      const bestSim = validSimCounts.length ? validSimCounts[Math.min(validSimCounts.length - 1, state.maxPlayers <= 3 ? 0 : (state.maxPlayers <= 100 ? 2 : 3))] : state.maxPlayers;
+      state.simSoloCount = Math.min(bestSim, state.maxPlayers);
+      state.simPlayers = generateSimSoloPlayers(state.simSoloCount);
+
+      // Strictly clamp host virtual roster to <= maxPlayers!
+      const hostVirtualCap = Math.min(50, state.maxPlayers);
+      state.players = generateHostVirtualPlayers(hostVirtualCap);
+      const allowedTeams = getAllowedTeams();
+      let idx = 0;
+      Object.values(state.players).forEach(p => {
+        p.teamId = allowedTeams[idx % allowedTeams.length].id;
+        idx++;
+      });
+
+      runnerAnimState.clear();
+      updateSimCrowdButtons();
+      updateSimPhoneHeader();
+    }
+
     function activateHostPassSession(passObj) {
       isHostUnlocked = true;
       state.activePass = passObj;
-      state.maxPlayers = Number(passObj.maxPlayers || 100);
+      const capP = passObj.isTrial ? 3 : Number(passObj.maxPlayers || 100);
+      const capT = passObj.isTrial ? 2 : Number(passObj.maxTeams || 6);
+      applyPlanLimitsToState(capP, capT);
       if (passObj.eventTitle) applyCustomEventTitleUI(passObj.eventTitle);
-      sessionStorage.setItem('pa_pro_host_pass', JSON.stringify(passObj));
+      sessionStorage.setItem('pa_pro_host_pass', JSON.stringify({ ...passObj, maxPlayers: capP, maxTeams: capT }));
       closeHostPassGate();
       applyHostChromeVisibility();
       playTone(820, 0.12, 'triangle', 0.15);
@@ -3498,10 +3784,16 @@
     }
 
     function startFreeTrialHost() {
+      if (!state.authUser) {
+        pendingHostAction = 'trial';
+        openSocialLoginModal();
+        return;
+      }
       activateHostPassSession({
         code: 'FREE-TRIAL',
         plan: 'trial',
-        maxPlayers: 5,
+        maxPlayers: 3,
+        maxTeams: 2,
         durationHours: 48,
         eventTitle: '파티 아케이드 PRO (무료 체험)',
         isTrial: true
@@ -3516,12 +3808,16 @@
       if (!code) return;
       err.classList.add('hidden');
 
-      // 1) Try Cloud /api/pass first
       try {
         const res = await fetch('/api/pass', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'verify', code })
+          body: JSON.stringify({
+            action: 'verify',
+            code,
+            userName: state.authUser ? state.authUser.name : '',
+            userEmail: state.authUser ? state.authUser.email : ''
+          })
         });
         const data = await res.json();
         if (data.cloudEnabled) {
@@ -3537,7 +3833,6 @@
         }
       } catch (_) {}
 
-      // 2) Fallback: check localStorage demo passes (when Upstash Redis is not yet attached)
       const localList = JSON.parse(localStorage.getItem(LOCAL_PASS_STORAGE_KEY) || '[]');
       const found = localList.find(p => p.code === code);
       if (found) {
@@ -3565,10 +3860,19 @@
       playTone(180, 0.18, 'sawtooth', 0.12);
     }
 
-    function logoutHostSession() {
+    async function logoutHostSession() {
       isHostUnlocked = false;
       state.activePass = null;
+      state.authUser = null;
       sessionStorage.removeItem('pa_pro_host_pass');
+      sessionStorage.removeItem('pa_pro_demo_user');
+      try {
+        await fetch('/api/auth/me', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'logout' })
+        });
+      } catch (_) {}
       applyHostChromeVisibility();
       goToLanding();
     }
@@ -3634,10 +3938,11 @@
     function applySaPreset() {
       const v = document.getElementById('saPlanPreset').value;
       const mp = document.getElementById('saMaxPlayers');
-      const dh = document.getElementById('saDurationHours');
-      if (v === 'standard') { mp.value = 100; dh.value = 48; }
-      else if (v === 'enterprise') { mp.value = 300; dh.value = 48; }
-      else if (v === 'short') { mp.value = 100; dh.value = 24; }
+      const dd = document.getElementById('saDurationDays');
+      if (v === 'standard') { mp.value = 100; dd.value = 2; }
+      else if (v === 'enterprise') { mp.value = 300; dd.value = 2; }
+      else if (v === 'enterprise300d') { mp.value = 300; dd.value = 300; }
+      else if (v === 'annual') { mp.value = 300; dd.value = 365; }
     }
 
     function genLocalPassCode() {
@@ -3648,8 +3953,10 @@
 
     async function issueNewPass() {
       const plan = document.getElementById('saPlanPreset').value;
-      const maxPlayers = Math.max(5, Math.min(500, Number(document.getElementById('saMaxPlayers').value || 100)));
-      const durationHours = Math.max(1, Math.min(720, Number(document.getElementById('saDurationHours').value || 48)));
+      const maxPlayers = Math.max(3, Math.min(500, Number(document.getElementById('saMaxPlayers').value || 100)));
+      const maxTeams = maxPlayers <= 3 ? 2 : 6;
+      const durationDays = Math.max(1, Math.min(365, Number(document.getElementById('saDurationDays').value || 2)));
+      const durationHours = durationDays * 24;
       const eventTitle = document.getElementById('saEventTitle').value.trim() || '파티 아케이드 PRO';
       const buyerNote = document.getElementById('saBuyerNote').value.trim();
 
@@ -3658,7 +3965,7 @@
         const res = await fetch('/api/pass', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'create', pin: superadminPinSession, plan, maxPlayers, durationHours, eventTitle, buyerNote })
+          body: JSON.stringify({ action: 'create', pin: superadminPinSession, plan, maxPlayers, maxTeams, durationHours, eventTitle, buyerNote })
         });
         const data = await res.json();
         if (data.cloudEnabled && data.ok && data.pass) {
@@ -3667,11 +3974,11 @@
       } catch (_) {}
 
       if (!created) {
-        // Local browser demo storage fallback before Upstash Redis is connected
         created = {
           code: genLocalPassCode(),
           plan,
           maxPlayers,
+          maxTeams,
           durationHours,
           eventTitle,
           buyerNote,
@@ -3697,16 +4004,17 @@
 
     function buildCustomerPassMsg(p) {
       const origin = location.origin && location.origin !== 'null' ? location.origin : 'https://party-arcade-pro.vercel.app';
+      const planLabel = p.plan === 'annual' ? '레크리에이션 강사 연간 구독권 (1년 무제한)' : '행사 이용권';
       return [
-        `🎪 [파티 아케이드 PRO] 행사 1회권 발급 안내`,
+        `🎪 [파티 아케이드 PRO] ${planLabel} 발급 안내`,
         ``,
         `• 행사명: ${p.eventTitle || '파티 아케이드 PRO'}`,
         `• 이용권 코드: ${p.code}`,
-        `• 최대 인원: ${p.maxPlayers}명 동시 접속`,
-        `• 유효 시간: 최초 개시 시점부터 ${p.durationHours}시간 무제한`,
+        `• 최대 인원: ${p.maxPlayers}명 동시 접속 (최대 ${p.maxTeams || 6}팀)`,
+        `• 유효 기간: 최초 개시 시점부터 ${formatValidityLabel(p.durationHours)}`,
         ``,
         `▶ 호스트 접속 링크: ${origin}/host`,
-        `1) 위 링크에서 이용권 코드(${p.code})를 입력해 방을 열어주세요.`,
+        `1) 위 링크에서 카카오/구글 로그인 후 이용권 코드(${p.code})를 입력해 방을 열어주세요.`,
         `2) 큰 화면의 [QR 보기]를 띄우면 참가자들이 이름만 입력해 바로 입장합니다!`
       ].join('\n');
     }
@@ -3721,8 +4029,8 @@
       navigator.clipboard.writeText(buildCustomerPassMsg(latestIssuedPass));
       alert('고객 안내문(카톡/문자용)이 복사되었습니다!');
     }
-    function copyPassGuideByCode(code, maxPlayers, durationHours, eventTitle) {
-      navigator.clipboard.writeText(buildCustomerPassMsg({ code, maxPlayers, durationHours, eventTitle }));
+    function copyPassGuideByCode(code, maxPlayers, durationHours, eventTitle, plan) {
+      navigator.clipboard.writeText(buildCustomerPassMsg({ code, maxPlayers, durationHours, eventTitle, plan }));
       alert(`${code} 고객 안내문이 복사되었습니다!`);
     }
 
@@ -3779,12 +4087,12 @@
           noticeEl.innerHTML = '<span class="text-amber-300 font-bold">🟡 현재 로컬 테스트 저장 모드</span> · 실전 판매 시 Vercel Storage에서 무료 <strong>Upstash Redis</strong>를 연결하면 모든 고객 기기에서 코드가 실시간 검증됩니다.';
         }
       } else if (noticeEl) {
-        noticeEl.innerHTML = '<span class="text-emerald-300 font-bold">🟢 클라우드 DB 연동 완료</span> · 발급된 1회권 코드가 전 세계 모든 고객 기기에서 실시간 검증됩니다.';
+        noticeEl.innerHTML = '<span class="text-emerald-300 font-bold">🟢 클라우드 DB 연동 완료</span> · 발급된 이용권·연간 구독 코드가 전 세계 모든 고객 기기에서 실시간 검증됩니다.';
       }
 
       if (cntEl) cntEl.textContent = list.length;
       if (!list.length) {
-        listEl.textContent = '아직 발급된 이용권이 없습니다. 위에서 새 1회권 코드를 발급해 보세요!';
+        listEl.textContent = '아직 발급된 이용권이 없습니다. 위에서 새 이용권 코드를 발급해 보세요!';
         return;
       }
 
@@ -3798,71 +4106,84 @@
       listEl.innerHTML = list.map(p => `
         <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-900 border border-slate-800">
           <div class="space-y-0.5">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="font-mono font-black text-sm text-amber-300">${escapeHtml(p.code)}</span>
               ${statusBadge(p.status)}
-              <span class="text-slate-300 font-bold">${p.maxPlayers}명 · ${p.durationHours}시간</span>
+              <span class="text-slate-300 font-bold">최대 ${p.maxPlayers}명 · ${formatValidityLabel(p.durationHours)}</span>
             </div>
             <div class="text-[11px] text-slate-400">
               행사명: <strong class="text-slate-200">${escapeHtml(p.eventTitle || '-')}</strong>
               ${p.buyerNote ? ` · 메모: ${escapeHtml(p.buyerNote)}` : ''}
+              ${p.activatedBy ? ` · 개시자: ${escapeHtml(p.activatedBy)}` : ''}
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <button onclick="copyPassGuideByCode('${escapeHtml(p.code)}', ${Number(p.maxPlayers)}, ${Number(p.durationHours)}, '${escapeHtml(p.eventTitle || '').replace(/'/g, '')}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold">안내문 복사</button>
+            <button onclick="copyPassGuideByCode('${escapeHtml(p.code)}', ${Number(p.maxPlayers)}, ${Number(p.durationHours)}, '${escapeHtml(p.eventTitle || '').replace(/'/g, '')}', '${escapeHtml(p.plan || 'standard')}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold">안내문 복사</button>
             <button onclick="toggleRevokePass('${escapeHtml(p.code)}')" class="px-2.5 py-1 rounded-lg ${p.revoked ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'} font-bold">${p.revoked ? '재개' : '정지'}</button>
           </div>
         </div>
       `).join('');
     }
 
-    // Bootstrap PRO Router: / (Landing) | /play (Guest Only) | /host (Pass Gate) | /superadmin (Issuer)
-    renderGameSelector();
-    loadSampleNames();
+    // Async Bootstrap PRO Router
+    (async function bootstrapProApp() {
+      renderGameSelector();
+      loadSampleNames();
+      await fetchAuthSession();
 
-    const savedPassRaw = sessionStorage.getItem('pa_pro_host_pass');
-    if (savedPassRaw) {
-      try {
-        const parsedPass = JSON.parse(savedPassRaw);
-        if (!parsedPass.expiresAt || Date.now() < parsedPass.expiresAt) {
-          isHostUnlocked = true;
-          state.activePass = parsedPass;
-          state.maxPlayers = Number(parsedPass.maxPlayers || 100);
-          if (parsedPass.eventTitle) applyCustomEventTitleUI(parsedPass.eventTitle);
+      const savedPassRaw = sessionStorage.getItem('pa_pro_host_pass');
+      if (savedPassRaw && state.authUser) {
+        try {
+          const parsedPass = JSON.parse(savedPassRaw);
+          if (!parsedPass.expiresAt || Date.now() < parsedPass.expiresAt) {
+            isHostUnlocked = true;
+            state.activePass = parsedPass;
+            applyPlanLimitsToState(parsedPass.maxPlayers || (parsedPass.isTrial ? 3 : 100), parsedPass.maxTeams || (parsedPass.isTrial ? 2 : 6));
+            if (parsedPass.eventTitle) applyCustomEventTitleUI(parsedPass.eventTitle);
+          }
+        } catch (_) {}
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramRoom = urlParams.get('room');
+      const authErr = urlParams.get('auth_error');
+      const wantsTrial = urlParams.get('trial') === '1';
+      const pathLower = (window.location.pathname || '/').toLowerCase();
+
+      if (paramRoom) {
+        document.getElementById('joinCodeInput').value = paramRoom;
+      }
+
+      if (paramRoom || /^\/play(\/|$)/.test(pathLower)) {
+        isHostUnlocked = false;
+        applyHostChromeVisibility();
+        switchMode('player');
+      } else if (/^\/superadmin(\/|$)/.test(pathLower)) {
+        if (superadminPinSession) {
+          switchMode('superadmin');
+          loadSuperadminPasses();
+        } else {
+          switchMode('landing');
+          openAdminLoginModal();
         }
-      } catch (_) {}
-    }
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const paramRoom = urlParams.get('room');
-    const pathLower = (window.location.pathname || '/').toLowerCase();
-
-    if (paramRoom) {
-      document.getElementById('joinCodeInput').value = paramRoom;
-    }
-
-    if (paramRoom || /^\/play(\/|$)/.test(pathLower)) {
-      isHostUnlocked = false;
-      applyHostChromeVisibility();
-      switchMode('player');
-    } else if (/^\/superadmin(\/|$)/.test(pathLower)) {
-      if (superadminPinSession) {
-        switchMode('superadmin');
-        loadSuperadminPasses();
+      } else if (/^\/host(\/|$)/.test(pathLower)) {
+        if (!state.authUser) {
+          switchMode('landing');
+          pendingHostAction = wantsTrial ? 'trial' : 'gate';
+          openSocialLoginModal(authErr ? `로그인 오류: ${authErr}` : '');
+        } else if (isHostUnlocked) {
+          switchMode('host');
+        } else if (wantsTrial) {
+          startFreeTrialHost();
+        } else {
+          switchMode('landing');
+          openHostPassGate();
+        }
       } else {
         switchMode('landing');
-        openAdminLoginModal();
+        if (authErr) openSocialLoginModal(`로그인 오류: ${authErr}`);
       }
-    } else if (/^\/host(\/|$)/.test(pathLower)) {
-      if (isHostUnlocked) {
-        switchMode('host');
-      } else {
-        switchMode('landing');
-        openHostPassGate();
-      }
-    } else {
-      switchMode('landing');
-    }
+    })();
   </script>
 </body>
 </html>
