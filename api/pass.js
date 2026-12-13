@@ -86,9 +86,10 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 401, { ok: false, error: '슈퍼 관리자 PIN이 올바르지 않습니다.' });
       }
       const plan = String(body.plan || 'standard');
-      const maxPlayers = Math.max(5, Math.min(500, Number(body.maxPlayers || 100)));
-      const durationHours = Math.max(1, Math.min(720, Number(body.durationHours || 48)));
-      const eventTitle = String(body.eventTitle || '파티 아케이드 LIVE').trim().slice(0, 40);
+      const maxPlayers = Math.max(3, Math.min(500, Number(body.maxPlayers || 100)));
+      const maxTeams = Math.max(2, Math.min(6, Number(body.maxTeams || 6)));
+      const durationHours = Math.max(1, Math.min(8760, Number(body.durationHours || 48)));
+      const eventTitle = String(body.eventTitle || '파티 아케이드 PRO').trim().slice(0, 40);
       const buyerNote = String(body.buyerNote || '').trim().slice(0, 60);
       const code = generatePassCode();
 
@@ -96,11 +97,13 @@ module.exports = async function handler(req, res) {
         code,
         plan,
         maxPlayers,
+        maxTeams,
         durationHours,
         eventTitle,
         buyerNote,
         createdAt: now,
         activatedAt: null,
+        activatedBy: null,
         expiresAt: null,
         revoked: false
       };
@@ -154,10 +157,13 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 403, { ok: false, error: '사용이 중지된 이용권 코드입니다.' });
       }
 
-      // First activation starts the 24h / 48h countdown!
+      // First activation starts the validity countdown (48h / 300d / 365d)!
       if (!passObj.activatedAt) {
         passObj.activatedAt = now;
         passObj.expiresAt = now + (passObj.durationHours || 48) * 60 * 60 * 1000;
+        if (body.userEmail || body.userName) {
+          passObj.activatedBy = String(body.userName || body.userEmail).slice(0, 40);
+        }
         await redisPipeline([['HSET', PASS_HASH_KEY, code, JSON.stringify(passObj)]]);
       } else if (passObj.expiresAt && now > passObj.expiresAt) {
         return sendJson(res, 403, { ok: false, error: '유효기간이 만료된 이용권입니다.' });
@@ -170,9 +176,11 @@ module.exports = async function handler(req, res) {
           code: passObj.code,
           plan: passObj.plan,
           maxPlayers: passObj.maxPlayers,
+          maxTeams: passObj.maxTeams || 6,
           durationHours: passObj.durationHours,
           eventTitle: passObj.eventTitle,
           activatedAt: passObj.activatedAt,
+          activatedBy: passObj.activatedBy || null,
           expiresAt: passObj.expiresAt,
           status: 'active'
         }

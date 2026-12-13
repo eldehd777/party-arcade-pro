@@ -164,12 +164,12 @@ module.exports = async function handler(req, res) {
         const exists = Number(pre[0]?.result || 0) === 1;
         const count = Number(pre[1]?.result || 0);
         const meta = pre[2]?.result ? JSON.parse(pre[2].result) : null;
-        const roomCap = Math.min(HARD_MAX_PLAYERS, Number(meta?.maxPlayers || 150));
+        const roomCap = Math.min(HARD_MAX_PLAYERS, Math.max(3, Number(meta?.maxPlayers || 3)));
 
         if (!exists && count >= roomCap) {
           return sendJson(res, 409, {
             ok: false,
-            error: `방 최대 인원(${roomCap}명)이 가득 찼습니다. (이용권 업그레이드 필요)`
+            error: `⛔ 방 최대 인원(${roomCap}명) 초과로 입장이 차단되었습니다. (이용권 업그레이드 필요)`
           });
         }
 
