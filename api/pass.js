@@ -3,7 +3,7 @@
 
 const REDIS_URL = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '';
 const REDIS_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '';
-const SUPERADMIN_PIN = process.env.SUPERADMIN_PIN || '7777';
+const SUPERADMIN_PIN = process.env.SUPERADMIN_PIN || '7028';
 const PASS_HASH_KEY = 'pa:pro:passes';
 
 async function redisPipeline(commands) {
