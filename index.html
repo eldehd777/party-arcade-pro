@@ -231,11 +231,35 @@
         </div>
       </div>
 
-      <!-- Footer -->
-      <div class="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span>© 2026 Party Arcade PRO · 레크리에이션 · 연말파티 솔루션</span>
-        <button onclick="enterSuperadminRoute()" class="hover:text-slate-300 transition">🔐 운영자 이용권 발급 콘솔</button>
-      </div>
+      <!-- Business Footer (PG Review Compliant) -->
+      <footer class="pt-8 border-t border-slate-800/80 space-y-4 text-xs text-slate-400">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-4">
+            <button onclick="openLegalModal('terms')" class="hover:text-white transition font-semibold">이용약관</button>
+            <button onclick="openLegalModal('privacy')" class="text-slate-200 hover:text-amber-300 transition font-extrabold">개인정보처리방침</button>
+            <button onclick="openLegalModal('refund')" class="hover:text-white transition font-semibold">환불 및 취소 규정</button>
+          </div>
+          <button onclick="enterSuperadminRoute()" class="text-slate-500 hover:text-slate-300 transition">🔐 운영자 이용권 발급 콘솔</button>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80 space-y-1.5 text-[11px] leading-relaxed text-slate-400">
+          <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <span><strong class="text-slate-300">상호명:</strong> 모터스페이스</span>
+            <span><strong class="text-slate-300">대표자:</strong> 안병현</span>
+            <span><strong class="text-slate-300">사업자등록번호:</strong> 394-05-03023</span>
+            <span><strong class="text-slate-300">통신판매업신고:</strong> 신고 진행 중</span>
+          </div>
+          <div>
+            <strong class="text-slate-300">사업장 주소:</strong> 경기 성남시 대왕판교로 247 3층 트렌디웍스
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <span><strong class="text-slate-300">고객센터:</strong> <a href="tel:01066421234" class="text-slate-200 hover:text-amber-300 font-mono">010-6642-1234</a></span>
+            <span><strong class="text-slate-300">이메일:</strong> <a href="mailto:eldehd777@gmail.com" class="text-slate-200 hover:text-amber-300 font-mono">eldehd777@gmail.com</a></span>
+            <span><strong class="text-slate-300">운영시간:</strong> 평일 10:00 ~ 18:00 (행사 당일 긴급 지원)</span>
+          </div>
+          <div class="pt-1 text-slate-500">© 2026 모터스페이스 (Party Arcade PRO). All rights reserved.</div>
+        </div>
+      </footer>
     </section>
 
     <!-- ==================== 0.5 SUPERADMIN PASS CONSOLE (/superadmin) ==================== -->
@@ -796,14 +820,37 @@
           <li>호스트 페이지(`/host`)에 코드를 입력하면 첫 개시 시점부터 <strong>48시간 동안 무제한</strong> 사용 가능합니다.</li>
         </ol>
         <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1 mt-2">
-          <div class="font-bold text-emerald-300">💬 빠른 발급 문의</div>
+          <div class="font-bold text-emerald-300">💬 빠른 발급 문의 (모터스페이스)</div>
+          <div class="text-slate-300">전화·문자: <a href="tel:01066421234" class="font-mono text-white hover:text-amber-300">010-6642-1234</a></div>
           <div class="text-slate-300">이메일: <span class="font-mono text-white">eldehd777@gmail.com</span></div>
-          <div class="text-slate-400 text-[11px]">※ 구매 전 [5명 무료 체험하기]로 빔프로젝터·스마트폰 연동을 먼저 테스트해 보실 수 있습니다!</div>
+          <div class="text-slate-400 text-[11px] pt-0.5">※ 구매 전 [무료 체험 (2팀·3명)]으로 빔프로젝터·스마트폰 연동을 먼저 테스트해 보실 수 있습니다!</div>
+        </div>
+        <div class="text-right">
+          <button type="button" onclick="closeBuyModal(); openLegalModal('refund');" class="text-[11px] text-sky-400 hover:underline font-semibold">환불 및 취소 규정 보기 →</button>
         </div>
       </div>
       <div class="grid grid-cols-2 gap-2">
         <button onclick="closeBuyModal(); openHostFromLanding(true);" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 font-bold text-xs">⚡ 먼저 무료 체험</button>
         <button onclick="closeBuyModal()" class="py-2.5 rounded-xl bg-amber-500 text-slate-950 font-black text-xs">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal Policy Modal (Terms / Privacy / Refund) -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-6 max-w-2xl w-full max-h-[85vh] flex flex-col space-y-4 border-slate-700">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 id="legalModalTitle" class="text-lg font-black text-white">이용약관</h3>
+        <button onclick="closeLegalModal()" class="text-slate-400 hover:text-white text-xl font-bold">✕</button>
+      </div>
+      <div class="flex gap-2 text-xs">
+        <button onclick="openLegalModal('terms')" id="ltab-terms" class="px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-slate-300">이용약관</button>
+        <button onclick="openLegalModal('privacy')" id="ltab-privacy" class="px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-slate-300">개인정보처리방침</button>
+        <button onclick="openLegalModal('refund')" id="ltab-refund" class="px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-slate-300">환불·취소 규정</button>
+      </div>
+      <div id="legalModalBody" class="flex-1 overflow-y-auto pr-2 text-xs text-slate-300 leading-relaxed space-y-3"></div>
+      <div class="pt-3 border-t border-slate-800 flex justify-end">
+        <button onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 font-black text-sm">확인</button>
       </div>
     </div>
   </div>
@@ -3885,6 +3932,84 @@
     }
     function closeBuyModal() {
       document.getElementById('buyInquiryModal').classList.add('hidden');
+    }
+
+    // Legal Modals (Terms / Privacy / Refund — PG Audit Ready)
+    function openLegalModal(tab = 'terms') {
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+      ['terms', 'privacy', 'refund'].forEach(k => {
+        const b = document.getElementById('ltab-' + k);
+        if (b) b.className = k === tab
+          ? 'px-3 py-1.5 rounded-lg font-black bg-amber-500 text-slate-950'
+          : 'px-3 py-1.5 rounded-lg font-bold bg-slate-800 text-slate-300 hover:text-white';
+      });
+
+      if (tab === 'terms') {
+        titleEl.textContent = '📜 파티 아케이드 PRO 이용약관';
+        bodyEl.innerHTML = `
+          <p><strong class="text-white">제1조 (목적)</strong><br/>본 약관은 모터스페이스(대표 안병현, 이하 "회사")가 제공하는 웹 기반 행사·레크리에이션 플랫폼 "파티 아케이드 PRO"(이하 "서비스")의 이용 조건 및 절차, 회사와 이용자의 권리·의무를 규정함을 목적으로 합니다.</p>
+          <p><strong class="text-white">제2조 (이용권의 종류 및 범위)</strong><br/>
+            1. 무료 체험판 (0원): 최대 2팀 · 3명 동시 접속 테스트용<br/>
+            2. 스탠다드 1회권 (49,000원): 최대 100명 · 6팀, 최초 코드 개시 후 48시간 무제한 사용<br/>
+            3. 기업·대형 1회권 (150,000원): 최대 300명 · 6팀, 행사명 커스텀 브랜딩 (48시간 ~ 최대 300일 협의 발급)<br/>
+            4. 레크리에이션 강사 연간 구독권 (연 500,000원): 최초 개시 후 365일(1년) 횟수 무제한, 최대 300명 지원
+          </p>
+          <p><strong class="text-white">제3조 (이용권 개시 및 부정 사용 금지)</strong><br/>
+            1. 발급된 이용권 코드는 호스트가 코드를 입력하여 최초 개시한 시점부터 유효기간이 기산됩니다.<br/>
+            2. 구매한 이용권 코드를 무단으로 제3자에게 재판매·대여·공개 배포하는 행위는 금지되며, 위반 시 이용권이 사전 통보 없이 정지될 수 있습니다.
+          </p>
+          <p><strong class="text-white">제4조 (서비스 안정성 및 면책)</strong><br/>
+            회사는 안정적인 서비스 제공을 위해 최선을 다하며, 천재지변·행사장 자체의 인터넷(Wi-Fi/통신사) 장애 등 회사의 귀책사유가 없는 사유로 발생한 장애에 대해서는 책임을 지지 않습니다.
+          </p>
+          <p class="text-slate-400 pt-2">시행일: 2026년 12월 13일 · 운영사: 모터스페이스 (사업자등록번호 394-05-03023)</p>
+        `;
+      } else if (tab === 'privacy') {
+        titleEl.textContent = '🔒 개인정보처리방침';
+        bodyEl.innerHTML = `
+          <p>모터스페이스(이하 "회사")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 권익을 보장하기 위하여 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
+          <p><strong class="text-white">1. 수집하는 개인정보 항목</strong><br/>
+            • 호스트(소셜 로그인 시): 카카오 또는 구글 계정의 닉네임(이름), 이메일 주소, 프로필 이미지(선택)<br/>
+            • 행사 참가자(/play 접속 시): 회원가입 없이 게임 진행을 위한 임시 닉네임만 사용<br/>
+            • 결제 및 문의 시: 구매자 성명, 연락처(전화번호 또는 이메일), 행사명
+          </p>
+          <p><strong class="text-white">2. 개인정보의 이용 목적</strong><br/>
+            • 소셜 로그인 인증, 이용권 발급·유효성 검증 및 인원 제한 관리<br/>
+            • 결제 처리, 세금계산서·현금영수증 발행 및 환불/고객 문의 응대
+          </p>
+          <p><strong class="text-white">3. 보유 및 파기 기간</strong><br/>
+            • 게임 방 및 참가자 닉네임·점수 데이터는 행사 종료 후 최대 6시간 이내 자동 삭제됩니다.<br/>
+            • 대금결제 및 재화 등의 공급에 관한 기록은 전자상거래법 등 관계 법령에 따라 5년간 보관 후 지체 없이 파기합니다.
+          </p>
+          <p><strong class="text-white">4. 개인정보 보호책임자</strong><br/>
+            • 성명: 안병현 (모터스페이스 대표)<br/>
+            • 연락처: 010-6642-1234 / eldehd777@gmail.com<br/>
+            • 주소: 경기 성남시 대왕판교로 247 3층 트렌디웍스
+          </p>
+        `;
+      } else {
+        titleEl.textContent = '💳 환불 및 취소 규정';
+        bodyEl.innerHTML = `
+          <p>모터스페이스는 「전자상거래 등에서의 소비자보호에 관한 법률」 및 콘텐츠이용자보호지침에 따라 아래와 같이 투명한 환불 규정을 운영합니다.</p>
+          <p><strong class="text-white">1. 행사 1회권 (스탠다드 49,000원 / 기업·대형 150,000원)</strong><br/>
+            • <strong class="text-emerald-300">전액 환불(100%):</strong> 발급된 이용권 코드를 <strong>아직 개시(사용)하지 않은 상태</strong>이며 결제일로부터 <strong>7일 이내</strong> 취소 요청 시 전액 환불됩니다.<br/>
+            • <strong class="text-rose-300">환불 불가:</strong> 호스트가 이용권 코드를 입력하여 <strong>사용을 개시한 이후</strong>에는 디지털 콘텐츠의 특성상 청약철회 및 환불이 불가합니다.<br/>
+            • <strong class="text-sky-300">서비스 장애 보상:</strong> 당사 서버의 명백한 장애로 행사를 정상 진행할 수 없었던 경우 확인 후 전액 환불해 드립니다.
+          </p>
+          <p><strong class="text-white">2. 레크리에이션 강사 연간 구독권 (연 500,000원 / 365일)</strong><br/>
+            • 미개시 상태이며 결제 후 7일 이내: <strong>100% 전액 환불</strong><br/>
+            • 개시 후 중도 해지 요청 시: 이용 경과 기간에 해당하는 이용료(월할/일할 기준) 및 결제 수수료 등을 공제한 잔여 금액을 환불합니다.
+          </p>
+          <p><strong class="text-white">3. 환불 신청 및 처리 절차</strong><br/>
+            • 고객센터 <strong>010-6642-1234</strong> 또는 이메일 <strong>eldehd777@gmail.com</strong>으로 [구매자명 / 이용권 코드 / 환불 사유]를 접수해 주세요.<br/>
+            • 접수 확인 후 영업일 기준 <strong>3일 이내</strong>에 카드 승인 취소 또는 계좌 환불을 완료합니다.
+          </p>
+        `;
+      }
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+    function closeLegalModal() {
+      document.getElementById('legalModal').classList.add('hidden');
     }
 
     // Superadmin Auth & Pass Issuer
