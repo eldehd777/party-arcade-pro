@@ -87,7 +87,7 @@ module.exports = async function handler(req, res) {
       }
       const plan = String(body.plan || 'standard');
       const maxPlayers = Math.max(3, Math.min(500, Number(body.maxPlayers || 100)));
-      const maxTeams = Math.max(2, Math.min(6, Number(body.maxTeams || 6)));
+      const maxTeams = Math.max(2, Math.min(15, Number(body.maxTeams || 15)));
       const durationHours = Math.max(1, Math.min(8760, Number(body.durationHours || 48)));
       const eventTitle = String(body.eventTitle || '파티 아케이드 PRO').trim().slice(0, 40);
       const buyerNote = String(body.buyerNote || '').trim().slice(0, 60);
@@ -176,7 +176,7 @@ module.exports = async function handler(req, res) {
           code: passObj.code,
           plan: passObj.plan,
           maxPlayers: passObj.maxPlayers,
-          maxTeams: passObj.maxTeams || 6,
+          maxTeams: Math.max(2, Math.min(15, Number(passObj.maxTeams || 15))),
           durationHours: passObj.durationHours,
           eventTitle: passObj.eventTitle,
           activatedAt: passObj.activatedAt,
