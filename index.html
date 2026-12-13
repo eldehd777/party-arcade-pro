@@ -106,7 +106,7 @@
         <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-slate-400 pt-2">
           <span>✅ 카카오 · 구글 1초 로그인</span>
           <span>✅ 이용권별 정원·기간 자동 관리</span>
-          <span>✅ 최대 300명 · 장기 300일/연간 구독 지원</span>
+          <span>✅ 최대 300명 대형 행사 · 강사 연간 구독 지원</span>
           <span>✅ 결과 CSV 엑셀 다운로드</span>
         </div>
       </div>
@@ -202,7 +202,7 @@
               <ul class="text-xs text-slate-300 space-y-2 pt-2">
                 <li>✓ 최대 <strong>300명</strong> 동시 접속 지원</li>
                 <li>✓ <strong>행사명 커스텀 브랜딩</strong> (호스트+폰)</li>
-                <li>✓ 장기 행사 대응 (최대 <strong>300일</strong> 옵션 발급)</li>
+                <li>✓ 최초 개시 후 <strong>48시간</strong> 무제한 라운드</li>
                 <li>✓ 6팀 풀지원 + 우선 기술 지원</li>
               </ul>
             </div>
@@ -283,7 +283,6 @@
             <select id="saPlanPreset" onchange="applySaPreset()" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 font-bold text-amber-300">
               <option value="standard">스탠다드 1회권 (100명 / 2일 · 49,000원)</option>
               <option value="enterprise">기업·대형 1회권 (300명 / 2일 · 150,000원)</option>
-              <option value="enterprise300d">기업 장기 행사권 (300명 / 300일)</option>
               <option value="annual">강사 연간 구독권 (300명 / 365일 · 500,000원)</option>
             </select>
             <div class="flex items-center bg-slate-950 border border-slate-700 rounded-xl px-2.5">
@@ -300,7 +299,7 @@
             <input id="saBuyerNote" placeholder="구매자 메모 (예: 김철수 강사)" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white" />
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400">※ 기간은 최대 365일(300일 기업권·1년 강사 구독권 지원)까지 설정 가능하며, 최초 개시 시점부터 카운트됩니다.</span>
+            <span class="text-[11px] text-slate-400">※ 기간은 1회권 2일(48시간) ~ 강사 연간 구독 365일까지 설정 가능하며, 최초 개시 시점부터 카운트됩니다.</span>
             <button onclick="issueNewPass()" class="glow-btn px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-sm shadow-lg">✨ 이용권 코드 발급하기</button>
           </div>
         </div>
@@ -3951,7 +3950,7 @@
           <p><strong class="text-white">제2조 (이용권의 종류 및 범위)</strong><br/>
             1. 무료 체험판 (0원): 최대 2팀 · 3명 동시 접속 테스트용<br/>
             2. 스탠다드 1회권 (49,000원): 최대 100명 · 6팀, 최초 코드 개시 후 48시간 무제한 사용<br/>
-            3. 기업·대형 1회권 (150,000원): 최대 300명 · 6팀, 행사명 커스텀 브랜딩 (48시간 ~ 최대 300일 협의 발급)<br/>
+            3. 기업·대형 1회권 (150,000원): 최대 300명 · 6팀, 행사명 커스텀 브랜딩, 최초 코드 개시 후 48시간 무제한 사용<br/>
             4. 레크리에이션 강사 연간 구독권 (연 500,000원): 최초 개시 후 365일(1년) 횟수 무제한, 최대 300명 지원
           </p>
           <p><strong class="text-white">제3조 (이용권 개시 및 부정 사용 금지)</strong><br/>
@@ -4065,7 +4064,6 @@
       const dd = document.getElementById('saDurationDays');
       if (v === 'standard') { mp.value = 100; dd.value = 2; }
       else if (v === 'enterprise') { mp.value = 300; dd.value = 2; }
-      else if (v === 'enterprise300d') { mp.value = 300; dd.value = 300; }
       else if (v === 'annual') { mp.value = 300; dd.value = 365; }
     }
 
