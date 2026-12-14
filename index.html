@@ -2647,17 +2647,18 @@
       else if (gameId === 'mole') {
         let caughtCnt = 0, goldCnt = 0;
         const cells = Array(9).fill(null);
+        const baseCellCls = 'mole-cell w-full h-[96px] min-h-[96px] max-h-[96px] rounded-2xl border-2 flex items-center justify-center text-4xl leading-none select-none overflow-hidden active:scale-90 transition';
         el.innerHTML = `
-          <div class="w-full h-full flex flex-col justify-between py-2">
+          <div class="w-full h-full flex flex-col items-center justify-center py-2 gap-3">
             <div class="text-center text-xs text-slate-300 font-bold">🐹+10 · 👑황금+30 · 💣폭탄-15</div>
-            <div id="moleGrid" class="grid grid-cols-3 gap-2.5 my-3 flex-1">
-              ${cells.map((_, i) => `<button data-idx="${i}" class="mole-cell rounded-2xl bg-slate-900 border-2 border-slate-700 flex items-center justify-center text-4xl active:scale-90 transition"></button>`).join('')}
+            <div id="moleGrid" class="grid grid-cols-3 grid-rows-3 gap-2.5 w-full max-w-[324px] mx-auto">
+              ${cells.map((_, i) => `<button type="button" data-idx="${i}" class="${baseCellCls} bg-slate-900 border-slate-700/90 shadow-inner"></button>`).join('')}
             </div>
           </div>
         `;
         const btns = el.querySelectorAll('.mole-cell');
         const stateCells = Array(9).fill('');
-        const iv = setInterval(() => {
+        const spawnMoles = () => {
           stateCells.fill('');
           const count = 2 + Math.floor(Math.random() * 2);
           for (let k = 0; k < count; k++) {
@@ -2667,10 +2668,12 @@
           }
           btns.forEach((b, i) => {
             b.textContent = stateCells[i];
-            b.className = 'mole-cell rounded-2xl border-2 flex items-center justify-center text-4xl active:scale-90 transition ' +
-              (stateCells[i] === '👑' ? 'bg-amber-500/25 border-amber-400' : stateCells[i] === '💣' ? 'bg-rose-500/20 border-rose-500' : stateCells[i] === '🐹' ? 'bg-emerald-500/20 border-emerald-400' : 'bg-slate-900 border-slate-800');
+            b.className = `${baseCellCls} ` +
+              (stateCells[i] === '👑' ? 'bg-amber-500/25 border-amber-400' : stateCells[i] === '💣' ? 'bg-rose-500/20 border-rose-500' : stateCells[i] === '🐹' ? 'bg-emerald-500/20 border-emerald-400' : 'bg-slate-900 border-slate-700/90 shadow-inner');
           });
-        }, 720);
+        };
+        spawnMoles();
+        const iv = setInterval(spawnMoles, 720);
         activeCleanupFns.push(() => clearInterval(iv));
         btns.forEach((b, i) => {
           b.addEventListener('pointerdown', (e) => {
