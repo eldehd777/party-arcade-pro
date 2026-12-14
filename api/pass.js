@@ -88,7 +88,7 @@ module.exports = async function handler(req, res) {
       const plan = String(body.plan || 'standard');
       const maxPlayers = Math.max(3, Math.min(500, Number(body.maxPlayers || 100)));
       const maxTeams = Math.max(2, Math.min(15, Number(body.maxTeams || 15)));
-      const durationHours = Math.max(1, Math.min(8760, Number(body.durationHours || 48)));
+      const durationHours = Math.max(1, Math.min(8760, Number(body.durationHours || 24)));
       const eventTitle = String(body.eventTitle || '파티 아케이드 PRO').trim().slice(0, 40);
       const buyerNote = String(body.buyerNote || '').trim().slice(0, 60);
       const code = generatePassCode();
@@ -157,10 +157,10 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 403, { ok: false, error: '사용이 중지된 이용권 코드입니다.' });
       }
 
-      // First activation starts the validity countdown (48h / 300d / 365d)!
+      // First activation starts the validity countdown (24h / 365d)!
       if (!passObj.activatedAt) {
         passObj.activatedAt = now;
-        passObj.expiresAt = now + (passObj.durationHours || 48) * 60 * 60 * 1000;
+        passObj.expiresAt = now + (passObj.durationHours || 24) * 60 * 60 * 1000;
         if (body.userEmail || body.userName) {
           passObj.activatedBy = String(body.userName || body.userEmail).slice(0, 40);
         }
