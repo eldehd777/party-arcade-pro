@@ -40,6 +40,7 @@
   <div id="countdownOverlay" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-md flex flex-col items-center justify-center">
     <div id="countdownLabel" class="text-xl md:text-2xl font-bold text-amber-400 mb-4 tracking-wide"></div>
     <div id="countdownNumber" class="text-8xl md:text-9xl font-black text-white drop-shadow-[0_0_30px_rgba(251,191,36,0.8)]">3</div>
+    <button type="button" id="cancelCountdownBtn" onclick="stopGameLoop(false)" class="mt-8 px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300 hover:text-white transition">✕ 카운트 취소</button>
   </div>
 
   <!-- Top Navigation -->
@@ -2032,28 +2033,48 @@
       document.getElementById('bigScreenLiveBanner').classList.add('hidden');
       setScoreView('round');
 
-      if (state.mode === 'host') {
-        syncHostMetaToCloud('countdown');
-      }
-
       const overlay = document.getElementById('countdownOverlay');
       const label = document.getElementById('countdownLabel');
       const numEl = document.getElementById('countdownNumber');
       const cdSec = state.countdownSec;
 
       if (cdSec <= 0) {
+        state.countdownStartedAt = 0;
         playTone(990, 0.25, 'triangle', 0.2);
         beginActiveRound(game);
         return;
       }
 
       isCountingDown = true;
+      const cdStartedAt = Date.now();
+      state.countdownStartedAt = cdStartedAt;
       label.textContent = `${game.icon} ${game.name} (${game.duration}초) — 준비하세요!`;
       overlay.classList.remove('hidden');
+
+      const emitHostCountdownTick = (val) => {
+        if (state.mode !== 'host') return;
+        broadcastToPlayers({
+          type: 'COUNTDOWN_TICK',
+          roundId: state.roundId,
+          gameId: game.id,
+          gameName: game.name,
+          gameIcon: game.icon,
+          duration: game.duration,
+          value: String(val),
+          countdownSec: cdSec,
+          stepMs: 750,
+          startedAt: cdStartedAt
+        });
+      };
+
+      if (state.mode === 'host') {
+        syncHostMetaToCloud('countdown');
+      }
 
       let count = cdSec;
       numEl.textContent = count;
       playTone(660, 0.12);
+      emitHostCountdownTick(count);
 
       countdownInterval = setInterval(() => {
         count--;
@@ -2063,14 +2084,17 @@
           void numEl.offsetWidth;
           numEl.classList.add('animate-pop');
           playTone(660, 0.12);
+          emitHostCountdownTick(count);
         } else {
           clearInterval(countdownInterval);
           countdownInterval = null;
           numEl.textContent = 'GO!';
           playTone(990, 0.25, 'triangle', 0.2);
+          emitHostCountdownTick('GO!');
           countdownFinishTimer = setTimeout(() => {
             countdownFinishTimer = null;
             isCountingDown = false;
+            state.countdownStartedAt = 0;
             overlay.classList.add('hidden');
             beginActiveRound(game);
           }, 420);
@@ -2210,8 +2234,13 @@
       if (countdownFinishTimer) { clearTimeout(countdownFinishTimer); countdownFinishTimer = null; }
       if (isCountingDown) {
         isCountingDown = false;
+        state.countdownStartedAt = 0;
         const ov = document.getElementById('countdownOverlay');
         if (ov) ov.classList.add('hidden');
+        if (state.mode === 'host') {
+          broadcastToPlayers({ type: 'COUNTDOWN_CANCEL', roundId: state.roundId });
+          syncHostMetaToCloud('idle');
+        }
       }
       if (gameTimerInterval) { clearInterval(gameTimerInterval); gameTimerInterval = null; }
       if (aiInterval) { clearInterval(aiInterval); aiInterval = null; }
@@ -2324,6 +2353,42 @@
         ]
       };
       return guides[gameId] || ['호스트가 게임을 시작하면 화면이 자동 전환됩니다.'];
+    }
+
+    function renderPhoneCountdown(containerId, opts = {}) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      refreshStopwatchMeta();
+      const g = GAMES.find(x => x.id === (opts.gameId || state.selectedGameId)) || GAMES[0];
+      const icon = opts.gameIcon || g.icon;
+      const name = opts.gameName || g.name;
+      const dur = Number(opts.duration || g.duration);
+      const valStr = String(opts.value ?? '3');
+      const isGo = valStr === 'GO!';
+
+      el.innerHTML = `
+        <div id="playerCountdownView" class="w-full h-full flex flex-col items-center justify-between py-4 px-2 text-center">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-xs font-extrabold text-amber-300">
+            <span>${escapeHtml(icon)}</span>
+            <span>${escapeHtml(name)}</span>
+            <span class="opacity-60">·</span>
+            <span>⏱️ ${dur}초</span>
+          </div>
+
+          <div class="flex flex-col items-center justify-center gap-3 my-auto">
+            <div class="text-xs font-extrabold tracking-widest uppercase ${isGo ? 'text-emerald-300' : 'text-amber-300'}">
+              ${isGo ? '🚀 START!' : '잠시 후 게임 시작!'}
+            </div>
+            <div class="w-40 h-40 rounded-full flex items-center justify-center border-4 ${isGo ? 'bg-emerald-500/20 border-emerald-400 shadow-[0_0_40px_rgba(52,211,153,0.45)]' : 'bg-amber-500/15 border-amber-400 shadow-[0_0_40px_rgba(251,191,36,0.35)]'}">
+              <span id="playerCountdownNumber" class="font-black leading-none animate-pop ${isGo ? 'text-6xl text-emerald-300' : 'text-8xl text-white drop-shadow-[0_0_24px_rgba(251,191,36,0.85)]'}">${escapeHtml(valStr)}</span>
+            </div>
+          </div>
+
+          <div class="w-full px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-bold ${isGo ? 'text-emerald-300' : 'text-slate-300'}">
+            ${isGo ? '지금 바로 플레이하세요!' : '손가락을 준비하고 화면을 집중해 주세요!'}
+          </div>
+        </div>
+      `;
     }
 
     function renderPhoneIdle(containerId, customMsg = null) {
@@ -2868,6 +2933,9 @@
               maxPlayers: state.maxPlayers,
               status,
               roundId: state.roundId,
+              countdownSec: state.countdownSec,
+              countdownStartedAt: state.countdownStartedAt || 0,
+              countdownStepMs: 750,
               quizzes,
               winner
             }
@@ -3235,6 +3303,63 @@
       };
 
       let lastPreviewSig = '';
+      let phoneCountdownTimer = null;
+      let lastCloudCountdownKey = '';
+      let directCountdownActiveRound = 0;
+
+      const clearPhoneCountdown = () => {
+        if (phoneCountdownTimer) { clearInterval(phoneCountdownTimer); phoneCountdownTimer = null; }
+        lastCloudCountdownKey = '';
+      };
+
+      const showPhoneCountdownTick = (payload) => {
+        clearPhoneCountdown();
+        directCountdownActiveRound = Number(payload.roundId || 0);
+        lastPlayerGameState = 'countdown';
+        if (payload.gameId) state.selectedGameId = payload.gameId;
+        renderPhoneCountdown('realPhoneContent', payload);
+        if (String(payload.value) === 'GO!') playTone(990, 0.18, 'triangle', 0.14);
+        else playTone(660, 0.09, 'sine', 0.1);
+      };
+
+      const syncCloudCountdown = (meta) => {
+        if (!meta || !meta.countdownStartedAt) return;
+        const rId = Number(meta.roundId || 0);
+        if (directCountdownActiveRound && directCountdownActiveRound === rId) return;
+        const key = `${rId}|${meta.countdownStartedAt}`;
+        if (lastCloudCountdownKey === key) return;
+        clearPhoneCountdown();
+        lastCloudCountdownKey = key;
+        lastPlayerGameState = 'countdown';
+
+        const cdSec = Math.max(1, Number(meta.countdownSec || 3));
+        const stepMs = Math.max(300, Number(meta.countdownStepMs || 750));
+        const startedAt = Number(meta.countdownStartedAt);
+        let prevVal = null;
+
+        const tick = () => {
+          if (lastPlayerGameState === 'playing') { clearPhoneCountdown(); return; }
+          const elapsed = Math.max(0, Date.now() - startedAt);
+          const remaining = cdSec - Math.floor(elapsed / stepMs);
+          const val = remaining > 0 ? String(remaining) : 'GO!';
+          if (val !== prevVal) {
+            prevVal = val;
+            renderPhoneCountdown('realPhoneContent', {
+              gameId: meta.gameId,
+              duration: meta.duration,
+              value: val
+            });
+            if (val === 'GO!') playTone(990, 0.18, 'triangle', 0.14);
+            else playTone(660, 0.09, 'sine', 0.1);
+          }
+          if (remaining <= 0 && elapsed > cdSec * stepMs + 1500) {
+            clearPhoneCountdown();
+          }
+        };
+        tick();
+        phoneCountdownTimer = setInterval(tick, 120);
+      };
+
       const applyIncomingGamePreview = (meta, forceRender = false) => {
         if (!meta) return;
         const gId = meta.gameId || state.selectedGameId;
@@ -3258,7 +3383,7 @@
         if (evTitle) {
           applyCustomEventTitleUI(evTitle);
         }
-        if (lastPlayerGameState !== 'playing') {
+        if (lastPlayerGameState !== 'playing' && lastPlayerGameState !== 'countdown') {
           renderPhoneIdle('realPhoneContent');
         }
       };
@@ -3266,6 +3391,7 @@
       const handleHostMsg = (msg) => {
         if (msg.roomCode !== code) return;
         if (msg.type === 'JOIN_REJECTED' && msg.playerId === myPlayerId) {
+          clearPhoneCountdown();
           if (playerPollInterval) { clearInterval(playerPollInterval); playerPollInterval = null; }
           if (bc) bc.onmessage = null;
           if (playerConn) { try { playerConn.close(); } catch (_) {} playerConn = null; }
@@ -3278,10 +3404,18 @@
         }
         if (msg.type === 'JOIN_ACK' || msg.type === 'GAME_PREVIEW') {
           applyIncomingGamePreview(msg, msg.type === 'GAME_PREVIEW');
+        } else if (msg.type === 'COUNTDOWN_TICK') {
+          showPhoneCountdownTick(msg);
+        } else if (msg.type === 'COUNTDOWN_CANCEL') {
+          clearPhoneCountdown();
+          lastPlayerGameState = 'idle';
+          renderPhoneIdle('realPhoneContent');
         } else if (msg.type === 'START_GAME') {
+          clearPhoneCountdown();
           lastPlayerGameState = 'playing';
           startGameOnPhone(msg.gameId, msg.roundId, msg.quizzes, msg.duration, msg.stopwatchTargetSec, msg.stopwatchHideSec);
         } else if (msg.type === 'END_GAME') {
+          clearPhoneCountdown();
           lastPlayerGameState = 'ended';
           endGameOnPhone(msg.winner);
         }
@@ -3312,7 +3446,10 @@
             return;
           }
           document.getElementById('playerConnStatus').textContent = '🟢 클라우드 LIVE';
-          if (jData.meta) applyIncomingGamePreview(jData.meta, true);
+          if (jData.meta) {
+            applyIncomingGamePreview(jData.meta, true);
+            if (jData.meta.status === 'countdown') syncCloudCountdown(jData.meta);
+          }
         } catch (_) {}
 
         if (playerPollInterval) clearInterval(playerPollInterval);
@@ -3331,13 +3468,19 @@
             }
 
             if (d.meta.status === 'playing' && (lastPlayerGameState !== 'playing' || currentPlayerRoundId !== d.meta.roundId)) {
+              clearPhoneCountdown();
               lastPlayerGameState = 'playing';
               startGameOnPhone(d.meta.gameId, d.meta.roundId, d.meta.quizzes, d.meta.duration, d.meta.stopwatchTargetSec, d.meta.stopwatchHideSec);
             } else if (d.meta.status === 'ended' && lastPlayerGameState === 'playing') {
+              clearPhoneCountdown();
               lastPlayerGameState = 'ended';
               endGameOnPhone(d.meta.winner);
-            } else if (d.meta.status === 'idle' || d.meta.status === 'countdown') {
-              if (lastPlayerGameState === 'playing') lastPlayerGameState = 'idle';
+            } else if (d.meta.status === 'countdown' && lastPlayerGameState !== 'playing') {
+              applyIncomingGamePreview(d.meta, false);
+              syncCloudCountdown(d.meta);
+            } else if (d.meta.status === 'idle') {
+              clearPhoneCountdown();
+              if (lastPlayerGameState === 'playing' || lastPlayerGameState === 'countdown') lastPlayerGameState = 'idle';
               applyIncomingGamePreview(d.meta, false);
             }
           } catch (_) {}
